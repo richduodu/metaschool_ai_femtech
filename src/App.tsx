@@ -10,6 +10,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signO
 import firebaseConfig from '../firebase-applet-config.json';
 import { DEFAULT_COVER_IMAGE, SAMPLE_SHOWS, transformShow } from './data';
 import { Transcript } from './components/Transcript';
+import { LessonBadges } from './components/LessonBadges';
 import { saveUserShow, getUserShows, deleteUserShow } from './lib/clientDb';
 import DOMPurify from 'dompurify';
 import { LESSON_TEMPLATES } from './lessonTemplates';
@@ -1936,6 +1937,7 @@ export default function App() {
                     <div className="flex justify-between items-start gap-4">
                       <div className="space-y-1 min-w-0 flex-1">
                         <h4 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 group-hover:text-slate-900 transition-colors  text-balance break-words">{show.title}</h4>
+                        <LessonBadges subject={show.subject} grade={show.grade} />
                         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-slate-600">
                           <span className="flex items-center gap-1.5 whitespace-nowrap"><Clock className="w-3 h-3" /> {formatTime(show.duration)}</span>
                           <span className="hidden sm:inline w-3 h-[2px] bg-slate-100" />
@@ -2158,6 +2160,7 @@ export default function App() {
                       className={`w-full text-left group transition-all p-4 rounded-2xl border ${selectedShow.title === show.title ? 'bg-white/5 border-white/10' : 'border-transparent hover:bg-white/5'}`}
                     >
                       <h4 className={`text-sm font-bold transition-colors ${selectedShow.title === show.title ? 'text-io-blue' : 'text-white/60 group-hover:text-white'}`}>{show.title}</h4>
+                        <LessonBadges subject={show.subject} grade={show.grade} />
                       <div className="flex items-center gap-3 text-[9px] font-bold tracking-widest uppercase text-white/30 mt-2">
                         <Clock className="w-3 h-3" /> {formatTime(show.duration)}
                       </div>
