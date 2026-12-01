@@ -466,6 +466,7 @@ export default function App() {
   };
 
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
   const [playbackRate, setPlaybackRate] = useState(1);
   const playbackRateRef = useRef(1);
   const playbackTimeRef = useRef(0);
@@ -572,6 +573,8 @@ export default function App() {
 
   // When selectedShow changes, reset currentTime and pause playback
   useEffect(() => {
+    setPlaybackError(null);
+    playbackTimeRef.current = 0;
     setCurrentTime(0);
     setIsPlaying(false);
     if (ttsIntervalRef.current) clearInterval(ttsIntervalRef.current);
@@ -926,6 +929,7 @@ export default function App() {
   };
 
   const togglePlay = () => {
+    setPlaybackError(null);
     if (isTtsPlayMode) {
       if (isPlaying) {
         if (ttsIntervalRef.current) clearInterval(ttsIntervalRef.current);
@@ -960,9 +964,11 @@ export default function App() {
         if (isPlaying) {
           audioRef.current.pause();
         } else {
-          audioRef.current.play();
+          void audioRef.current.play().catch(() => {
+            setIsPlaying(false);
+            setPlaybackError('Unable to play this episode. Check your connection and try again.');
+          });
         }
-        setIsPlaying(!isPlaying);
       }
     }
   };
@@ -2237,6 +2243,7 @@ export default function App() {
 
           {/* Player Bar */}
           <div className="p-2 md:p-8 pb-3 md:pb-10 mt-auto space-y-3 max-w-6xl mx-auto w-full z-30">
+            {playbackError && <p role="alert" className="text-sm text-red-700">{playbackError}</p>}
             <PlaybackOptions rate={playbackRate} onRate={changePlaybackRate} onSkip={stepTime} disabled={!selectedShow.duration} />
             {/* Collapsible Mobile Disclaimer & CTA Banner (on top of player) */}
             {mobileDisclaimerExpanded && (
@@ -2586,6 +2593,9 @@ export default function App() {
         src={selectedShow.audioUrl}
         onLoadedMetadata={() => { if (audioRef.current) { audioRef.current.playbackRate = playbackRateRef.current; audioRef.current.volume = volume; } }}
         onTimeUpdate={onTimeUpdate}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => { setIsPlaying(false); setPlaybackError('This episode could not be loaded. Check your connection and try again.'); }}
         onEnded={() => setIsPlaying(false)}
         className="hidden"
       />
