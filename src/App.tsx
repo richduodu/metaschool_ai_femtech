@@ -1461,7 +1461,7 @@ export default function App() {
             <h2 className="text-2xl font-bold tracking-tight text-white/90">
               {generationComplete ? "Show Ready" : currentStage}
             </h2>
-            <p className="text-white/40 font-medium text-sm max-w-lg mx-auto">Creating custom radio show about: "{activePrompt}"</p>
+            <p className="text-white/40 font-medium text-sm max-w-lg mx-auto">Creating a lesson podcast about: "{activePrompt}"</p>
           </div>
 
           <div className="flex-1 overflow-hidden relative rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md shadow-2xl flex flex-col">
@@ -1726,7 +1726,7 @@ export default function App() {
                   >
                     <div className={`w-1.5 h-1.5 rounded-full ${quota.remaining > 0 ? 'bg-io-green animate-pulse' : 'bg-io-red'}`} />
                     <span>
-                      DAILY ALLOWANCE: {quota.remaining}/{quota.limit} SHOWS AVAILABLE
+                      DAILY LIMIT: {quota.remaining}/{quota.limit} LESSONS AVAILABLE
                     </span>
                   </div>
                 )}
@@ -1754,7 +1754,7 @@ export default function App() {
                     className="p-4 rounded-2xl bg-red-50 border border-io-red/30  flex items-center gap-3 text-red-800 text-xs font-semibold"
                   >
                     <ShieldAlert className="w-5 h-5 text-io-red shrink-0 font-sans" />
-                    <span>Your daily quota of {quota.limit} generations has been reached. Please come back tomorrow to generate more custom interactive radio shows!</span>
+                    <span>Your daily quota of {quota.limit} generations has been reached. Please come back tomorrow to create more lesson podcasts!</span>
                   </motion.div>
                 ) : null}
 
@@ -1863,7 +1863,7 @@ export default function App() {
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-1 text-[11px] text-slate-600">
                   <div className="flex items-center gap-2 font-medium">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#fbbc04]/80 animate-pulse shadow-[0_0_6px_rgba(251,188,4,0.5)]" />
-                    <span>Each radio show generation takes <strong className="text-slate-600 font-bold">~5 minutes</strong> to research and voice.</span>
+                    <span>Each lesson podcast takes <strong className="text-slate-600 font-bold">~5 minutes</strong> to research and voice.</span>
                   </div>
                   <div className="flex items-center gap-3.5">
                     <span>Please do not submit any sensitive or personal information.</span>
@@ -1974,7 +1974,7 @@ export default function App() {
                       <button
                         onClick={(e) => handleDownload(e, show)}
                         className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-100 flex items-center justify-center text-white transition-colors shrink-0 z-10 relative"
-                        title="Download Show Bundle"
+                        title="Download lesson bundle"
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -2019,7 +2019,7 @@ export default function App() {
           </div>
           <div className="space-y-2">
             <h2 className="text-2xl font-bold tracking-tight text-white/90">Retrieving Shared Station...</h2>
-            <p className="text-white/40 text-sm font-medium leading-relaxed">Connecting to container and retrieving dynamic radio show data...</p>
+            <p className="text-white/40 text-sm font-medium leading-relaxed">Loading the shared lesson podcast...</p>
           </div>
         </div>
       </div>
@@ -2094,7 +2094,7 @@ export default function App() {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/75 hover:text-white transition-all text-xs font-semibold cursor-pointer border border-white/5 shadow-sm group inline-flex"
               >
                 <ChevronLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-                <span>Back to Generator</span>
+                <span>Back to lessons</span>
               </button>
             </div>
 
@@ -2407,7 +2407,7 @@ export default function App() {
                   <button
                     onClick={(e) => handleDownload(e, selectedShow)}
                     className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer border border-white/5"
-                    title="Download Show Bundle"
+                    title="Download lesson bundle"
                   >
                     <Download className="w-3 md:w-3.5 h-3 md:h-3.5" />
                   </button>
