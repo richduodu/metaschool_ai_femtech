@@ -10,6 +10,8 @@ import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signO
 import firebaseConfig from '../firebase-applet-config.json';
 import { DEFAULT_COVER_IMAGE, SAMPLE_SHOWS, transformShow } from './data';
 import { Transcript } from './components/Transcript';
+import { clampPlaybackTime, normalizePlaybackRate } from './lib/playback';
+import { PlaybackOptions } from './components/PlaybackOptions';
 import { LessonBadges } from './components/LessonBadges';
 import { saveUserShow, getUserShows, deleteUserShow } from './lib/clientDb';
 import DOMPurify from 'dompurify';
@@ -464,6 +466,16 @@ export default function App() {
   };
 
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const playbackRateRef = useRef(1);
+  const playbackTimeRef = useRef(0);
+  const changePlaybackRate = (value: number) => {
+    const rate = normalizePlaybackRate(value);
+    playbackRateRef.current = rate;
+    setPlaybackRate(rate);
+    if (audioRef.current) audioRef.current.playbackRate = rate;
+    if (isTtsPlayMode && isPlaying) speakCurrentSegment(playbackTimeRef.current);
+  };
   const abortControllerRef = useRef<AbortController | null>(null);
   const generationIdRef = useRef<string | null>(null);
   const progress = currentTime / (selectedShow.duration || 1);
@@ -509,7 +521,7 @@ export default function App() {
           if (maleVoice) utterance.voice = maleVoice;
         }
       }
-      utterance.rate = 1.05;
+      utterance.rate = playbackRateRef.current;
       window.speechSynthesis.speak(utterance);
     }
   };
@@ -544,7 +556,7 @@ export default function App() {
           if (maleVoice) utterance.voice = maleVoice;
         }
       }
-      utterance.rate = 1.05;
+      utterance.rate = playbackRateRef.current;
       window.speechSynthesis.speak(utterance);
     }
   };
@@ -923,12 +935,14 @@ export default function App() {
         setIsPlaying(false);
       } else {
         setIsPlaying(true);
+        playbackTimeRef.current = currentTime;
         let accumulatedTime = currentTime;
         
         speakCurrentSegment(accumulatedTime);
 
         ttsIntervalRef.current = setInterval(() => {
-          accumulatedTime += 0.5; // robust and lightweight 0.5s chunks
+          accumulatedTime = clampPlaybackTime(playbackTimeRef.current + 0.5 * playbackRateRef.current, selectedShow.duration);
+          playbackTimeRef.current = accumulatedTime;
           if (accumulatedTime >= selectedShow.duration) {
             accumulatedTime = selectedShow.duration;
             if (ttsIntervalRef.current) clearInterval(ttsIntervalRef.current);
@@ -1058,7 +1072,9 @@ export default function App() {
     }
   };
 
-  const seek = (time: number) => {
+  const seek = (requestedTime: number) => {
+    const time = clampPlaybackTime(requestedTime, selectedShow.duration);
+    playbackTimeRef.current = time;
     if (isTtsPlayMode) {
       setCurrentTime(time);
       if (isPlaying) {
@@ -1073,10 +1089,8 @@ export default function App() {
       if (audioRef.current) {
         audioRef.current.currentTime = time;
         setCurrentTime(time);
-        if (!isPlaying) {
-          audioRef.current.play();
-          setIsPlaying(true);
-        }
+        // Seeking keeps the current paused/playing state.
+
       }
     }
   };
