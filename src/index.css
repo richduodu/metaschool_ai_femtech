@@ -105,3 +105,11 @@
 .playback-options button, .playback-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 1px solid #d0d5dd; border-radius: 8px; padding: 6px 12px; background: white; color: #344054; font-size: 12px; }
 .playback-options button:hover { background: #eef2ff; }
 .playback-options select { background: white; color: #1e3a8a; padding: 3px; }
+
+.studio-player { --color-io-blue: #1e3a8a; --color-io-green: #1e3a8a; }
+.studio-player aside { background: #fff; }
+.studio-player input[type='range'] { accent-color: #1e3a8a; }
+.studio-player .lesson-play-button { color: #fff; background: #1e3a8a; }
+.studio-player .playback-options { justify-content: center; }
+.studio-player h1 { overflow-wrap: anywhere; }
+@media (max-width: 767px) { .studio-player .playback-options button, .studio-player .playback-options label { min-height: 44px; } }

@@ -2050,26 +2050,26 @@ export default function App() {
   }
 
   return (
-    <div className="fixed inset-0 w-full h-full bg-[#101514] text-white overflow-hidden font-sans flex flex-col">
-      <StudioBackground />
+    <div className="fixed inset-0 w-full h-full studio-player studio-light bg-[#f8fafc] text-slate-900 overflow-hidden font-sans flex flex-col">
+
 
       <div className="absolute inset-0 z-10 w-full h-full flex flex-col lg:flex-row">
 
         {/* Left Column: Branding & Meta */}
-        <aside className="w-full lg:w-[380px] h-[100px] lg:h-full border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col bg-black/40 backdrop-blur-3xl shrink-0">
+        <aside className="w-full lg:w-[380px] h-[100px] lg:h-full border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col bg-white backdrop-blur-3xl shrink-0">
           
           {/* MOBILE ONLY BRANDING ROW - Super compact & elegant */}
           <div className="flex lg:hidden items-center justify-between px-4 h-full w-full gap-3">
             <button
               onClick={isSharedPlaybackMode ? remixSharedShow : () => setView('home')}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/90 active:scale-95 transition-all text-xs font-bold cursor-pointer border border-white/5 shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-100 text-slate-700 active:scale-95 transition-all text-xs font-bold cursor-pointer border border-slate-200 shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Back</span>
             </button>
 
-            <div className="flex-1 flex items-center gap-3 min-w-0 bg-white/[0.02] border border-white/5 px-3 py-2 rounded-2xl">
-              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-white/10">
+            <div className="flex-1 flex items-center gap-3 min-w-0 bg-slate-100 border border-slate-200 px-3 py-2 rounded-2xl">
+              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-200">
                 <img
                   src={selectedShow.coverImage}
                   alt="Cover"
@@ -2077,8 +2077,8 @@ export default function App() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <h4 className="text-xs font-black uppercase text-white tracking-wide truncate">{selectedShow.title}</h4>
-                <p className="text-[10px] text-white/50 font-bold tracking-wider uppercase truncate mt-0.5 flex items-center gap-1">
+                <h4 className="text-xs font-black uppercase text-slate-700 tracking-wide truncate">{selectedShow.title}</h4>
+                <p className="text-[10px] text-slate-700 font-bold tracking-wider uppercase truncate mt-0.5 flex items-center gap-1">
                   <Radio className="w-3.5 h-3.5 text-io-blue shrink-0" />
                   <span>{selectedShow.host}</span>
                 </p>
@@ -2091,7 +2091,7 @@ export default function App() {
             <div className="p-10 pb-6 flex items-center justify-between shrink-0">
               <button
                 onClick={isSharedPlaybackMode ? remixSharedShow : () => setView('home')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/75 hover:text-white transition-all text-xs font-semibold cursor-pointer border border-white/5 shadow-sm group inline-flex"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-100 text-slate-700 hover:text-slate-700 transition-all text-xs font-semibold cursor-pointer border border-slate-200 shadow-sm group inline-flex"
               >
                 <ChevronLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                 <span>Back to lessons</span>
@@ -2124,19 +2124,10 @@ export default function App() {
                     lines.push(current.join(' '));
                   }
 
-                  const gradientClasses = [
-                    "text-white",
-                    "bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-emerald-400 to-lime-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-lime-400 to-orange-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent",
-                    "bg-gradient-to-r from-red-400 to-pink-500 bg-clip-text text-transparent",
-                  ];
+                  const gradientClasses = ["text-slate-900"];
 
                   return (
-                    <h1 className="text-4xl md:text-5xl font-black tracking-tighter leading-[0.9] mt-2 mb-8 flex flex-col items-start gap-1.5 uppercase font-sans select-none">
+                    <h1 className="text-2xl font-semibold tracking-tight leading-snug mt-2 mb-6 flex flex-col items-start gap-1 font-sans select-none">
                       {lines.map((line, idx) => {
                         const gradientClass = gradientClasses[idx % gradientClasses.length];
                         return (
@@ -2149,45 +2140,45 @@ export default function App() {
                   );
                 })()}
 
-                <div className="relative w-full aspect-square rounded-3xl overflow-hidden shadow-2xl mb-10 border border-white/5 group">
+                <div className="relative w-full aspect-square rounded-3xl overflow-hidden shadow-sm mb-10 border border-slate-200 group">
                   <img
                     src={selectedShow.coverImage}
                     alt="Cover Image"
-                    className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-125"
+                    className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-100"
                   />
                 </div>
 
                 <div className="space-y-8">
                   <div className="space-y-3">
-                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 flex items-center gap-2">
+                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-700 flex items-center gap-2">
                       <div className="w-4 h-[1px] bg-io-blue" /> Episode
                     </h3>
                     <p className="text-xl font-bold leading-tight">{selectedShow.title}</p>
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 flex items-center gap-2">
+                    <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-700 flex items-center gap-2">
                       <div className="w-4 h-[1px] bg-io-green" /> Concept
                     </h3>
-                    <p className="text-sm leading-relaxed text-white/70 font-medium">
+                    <p className="text-sm leading-relaxed text-slate-700 font-medium">
                       {selectedShow.summary}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-10 border-t border-white/5 space-y-6">
-                 <h3 className="text-[10px] font-bold tracking-[0.4em] text-white/40 uppercase">Library</h3>
+              <div className="pt-10 border-t border-slate-200 space-y-6">
+                 <h3 className="text-[10px] font-bold tracking-[0.4em] text-slate-700 uppercase">Library</h3>
                  <div className="space-y-4">
                   {library.map((show) => (
                     <button
                       key={show.title}
                       onClick={() => selectShow(show)}
-                      className={`w-full text-left group transition-all p-4 rounded-2xl border ${selectedShow.title === show.title ? 'bg-white/5 border-white/10' : 'border-transparent hover:bg-white/5'}`}
+                      className={`w-full text-left group transition-all p-4 rounded-2xl border ${selectedShow.title === show.title ? 'bg-slate-100 border-slate-200' : 'border-transparent hover:bg-slate-100'}`}
                     >
-                      <h4 className={`text-sm font-bold transition-colors ${selectedShow.title === show.title ? 'text-io-blue' : 'text-white/60 group-hover:text-white'}`}>{show.title}</h4>
+                      <h4 className={`text-sm font-bold transition-colors ${selectedShow.title === show.title ? 'text-io-blue' : 'text-slate-700 group-hover:text-slate-700'}`}>{show.title}</h4>
                         <LessonBadges subject={show.subject} grade={show.grade} />
-                      <div className="flex items-center gap-3 text-[9px] font-bold tracking-widest uppercase text-white/30 mt-2">
+                      <div className="flex items-center gap-3 text-[9px] font-bold tracking-widest uppercase text-slate-700 mt-2">
                         <Clock className="w-3 h-3" /> {formatTime(show.duration)}
                       </div>
                     </button>
@@ -2199,11 +2190,11 @@ export default function App() {
         </aside>
 
         {/* Right Column: Transcript */}
-        <div className="flex-1 w-full flex flex-col overflow-hidden bg-black/60">
+        <div className="flex-1 w-full flex flex-col overflow-hidden bg-white">
 
           {/* Transcript Section */}
           <div className="flex-1 overflow-hidden relative">
-            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent z-20 pointer-events-none"></div>
+            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none"></div>
 
             <Transcript
               script={selectedShow.script}
@@ -2216,15 +2207,15 @@ export default function App() {
           {/* Centered CTA Pill: Clear, impossible to miss, perfectly simple with no heavy gradients */}
           {isSharedPlaybackMode && (
             <div className="hidden md:flex px-4 md:px-8 pt-4 z-20 justify-center shrink-0 w-full max-w-3xl mx-auto">
-              <div className="bg-neutral-950/90 border border-white/15 backdrop-blur-md px-6 py-4 rounded-[2rem] flex flex-col md:flex-row items-center gap-4 shadow-[0_8px_40px_rgba(0,0,0,0.6)] w-full justify-between border-io-blue/20">
+              <div className="bg-white border border-slate-200 backdrop-blur-md px-6 py-4 rounded-[2rem] flex flex-col md:flex-row items-center gap-4 shadow-[0_8px_40px_rgba(0,0,0,0.6)] w-full justify-between border-io-blue/20">
                 <div className="flex items-center gap-2.5 shrink-0">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-io-blue opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-io-blue"></span>
                   </span>
                   <div className="text-left">
-                    <span className="text-xs font-bold text-white/95 block">Listening to a shared lesson</span>
-                    <span className="text-[10px] text-white/40 block">Lesson Podcast Generator</span>
+                    <span className="text-xs font-bold text-slate-700 block">Listening to a shared lesson</span>
+                    <span className="text-[10px] text-slate-700 block">Lesson Podcast Generator</span>
                   </div>
                 </div>
                 
@@ -2247,7 +2238,7 @@ export default function App() {
             <PlaybackOptions rate={playbackRate} onRate={changePlaybackRate} onSkip={stepTime} disabled={!selectedShow.duration} />
             {/* Collapsible Mobile Disclaimer & CTA Banner (on top of player) */}
             {mobileDisclaimerExpanded && (
-              <div className="block md:hidden border border-white/10 bg-neutral-950/95 backdrop-blur-md rounded-2xl p-4 space-y-4 shadow-xl relative z-30 select-none animate-fade-in">
+              <div className="block md:hidden border border-slate-200 bg-white backdrop-blur-md rounded-2xl p-4 space-y-4 shadow-xl relative z-30 select-none animate-fade-in">
                 <div className="space-y-4 relative">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -2255,14 +2246,14 @@ export default function App() {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-io-blue opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-io-blue"></span>
                       </span>
-                      <span className="text-[11px] font-black tracking-[0.2em] text-white/90 uppercase font-sans">
+                      <span className="text-[11px] font-black tracking-[0.2em] text-slate-700 uppercase font-sans">
                         {isSharedPlaybackMode ? 'Shared lesson' : 'Lesson podcast'}
                       </span>
                     </div>
 
                     <button 
                       onClick={() => setMobileDisclaimerExpanded(false)}
-                      className="flex items-center gap-1 text-white/40 hover:text-white font-extrabold text-[9px] uppercase tracking-wider px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/5 active:scale-95 rounded-lg transition-all cursor-pointer"
+                      className="flex items-center gap-1 text-slate-700 hover:text-slate-700 font-extrabold text-[9px] uppercase tracking-wider px-2.5 py-1 bg-slate-100 hover:bg-slate-100 border border-slate-200 active:scale-95 rounded-lg transition-all cursor-pointer"
                     >
                       <span>Hide Info</span>
                       <ChevronDown className="w-3.5 h-3.5" />
@@ -2275,7 +2266,7 @@ export default function App() {
                       <ShieldAlert className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                       <span>Disclaimer</span>
                     </div>
-                    <p className="text-[10px] leading-relaxed text-white/70 font-medium font-sans">
+                    <p className="text-[10px] leading-relaxed text-slate-700 font-medium font-sans">
                       This lesson uses AI-generated voices and content. Check important details against your course materials or with your teacher.
                     </p>
                   </div>
@@ -2301,7 +2292,7 @@ export default function App() {
                           const buildUrl = getAIStudioBuildUrl(appletId);
                           window.open(buildUrl, '_blank');
                         }}
-                        className="w-full bg-transparent hover:bg-white/5 text-white border border-white/15 hover:border-white/30 font-bold text-xs h-11 rounded-xl transition-all cursor-pointer inline-flex items-center gap-2 justify-center active:scale-[0.98]"
+                        className="w-full bg-transparent hover:bg-slate-100 text-slate-700 border border-slate-200 hover:border-slate-200 font-bold text-xs h-11 rounded-xl transition-all cursor-pointer inline-flex items-center gap-2 justify-center active:scale-[0.98]"
                       >
                         <span>Remix in Google AI Studio</span>
                       </button>
@@ -2312,23 +2303,23 @@ export default function App() {
             )}
 
             {/* AI generated content disclaimer card to prevent liability */}
-            <div id="ai-disclaimer-card" className="hidden md:block p-3 md:p-3.5 rounded-2xl md:rounded-3xl bg-[#0f0f0f]/95 border border-amber-500/20 text-white/80 space-y-1 shadow-xl backdrop-blur-3xl relative">
+            <div id="ai-disclaimer-card" className="hidden md:block p-3 md:p-3.5 rounded-2xl md:rounded-3xl bg-white border border-amber-500/20 text-slate-700 space-y-1 shadow-xl backdrop-blur-3xl relative">
               <div className="flex items-center gap-1.5 text-amber-500 font-bold text-[9px] md:text-[10px] tracking-[0.25em] uppercase">
                 <ShieldAlert className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 text-amber-500" />
                 <span>Disclaimer</span>
               </div>
-              <p className="text-[10px] md:text-[11px] leading-relaxed text-white/60 font-medium font-sans">
+              <p className="text-[10px] md:text-[11px] leading-relaxed text-slate-700 font-medium font-sans">
                 This lesson uses AI-generated voices and content. Check important details against your course materials or with your teacher.
               </p>
             </div>
 
-            <div className="bg-[#0f0f0f]/80 backdrop-blur-3xl border border-white/10 rounded-3xl md:rounded-[2.5rem] p-3 pl-4 pr-4 md:p-4 md:pl-6 md:pr-6 relative z-30 shadow-2xl">
+            <div className="bg-white backdrop-blur-3xl border border-slate-200 rounded-3xl md:rounded-[2.5rem] p-3 pl-4 pr-4 md:p-4 md:pl-6 md:pr-6 relative z-30 shadow-sm">
               <div className="flex flex-row items-center gap-3 md:gap-4 relative z-10 w-full max-w-6xl mx-auto">
                 {/* Play Button */}
                 <button
                   aria-label={isPlaying ? "Pause lesson" : "Play lesson"}
                   onClick={togglePlay}
-                  className="w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-full flex items-center justify-center bg-white text-black hover:scale-105 active:scale-95 transition-all shadow-lg cursor-pointer"
+                  className="lesson-play-button w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-full flex items-center justify-center bg-blue-900 text-white hover:scale-105 active:scale-95 transition-all shadow-lg cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-4 h-4 md:w-5 md:h-5 fill-current" /> : <Play className="w-4 h-4 md:w-5 md:h-5 fill-current translate-x-0.5" />}
                 </button>
@@ -2337,19 +2328,19 @@ export default function App() {
                 <div className="flex-1 min-w-0 flex flex-col justify-center gap-1.5 md:gap-2.5 px-1 md:px-6">
                   <div className="flex flex-col md:flex-row md:items-baseline md:gap-3 text-left">
                     <div className="flex items-center gap-2 max-w-full">
-                      <span className="text-white text-xs md:text-sm tracking-wider font-extrabold uppercase truncate block">
+                      <span className="text-slate-700 text-xs md:text-sm tracking-wider font-extrabold uppercase truncate block">
                         {selectedShow.title}
                       </span>
                       {/* Subtle toggle badge on mobile */}
                       <button 
                         onClick={() => setMobileDisclaimerExpanded(!mobileDisclaimerExpanded)}
-                        className="md:hidden flex items-center gap-1 text-[8px] font-black uppercase tracking-wider text-amber-500 hover:text-white bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 px-2 py-0.5 rounded-full shrink-0 transition-colors cursor-pointer active:scale-95"
+                        className="md:hidden flex items-center gap-1 text-[8px] font-black uppercase tracking-wider text-amber-500 hover:text-slate-700 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 px-2 py-0.5 rounded-full shrink-0 transition-colors cursor-pointer active:scale-95"
                       >
                         <Info className="w-2.5 h-2.5" />
                         <span>{mobileDisclaimerExpanded ? 'Hide Info' : 'Show Info'}</span>
                       </button>
                     </div>
-                    <span className="text-neutral-400 text-[9px] md:text-[10px] tracking-[0.2em] font-bold uppercase truncate mt-0.5 md:mt-0 opacity-75">
+                    <span className="text-slate-600 text-[9px] md:text-[10px] tracking-[0.2em] font-bold uppercase truncate mt-0.5 md:mt-0 opacity-75">
                       {selectedShow.transcript.find(l => currentTime >= l.start && currentTime < l.end)?.speaker || selectedShow.host}
                     </span>
                   </div>
@@ -2359,7 +2350,7 @@ export default function App() {
                       {formatTime(currentTime)}
                     </span>
                     
-                    <div className="h-0.5 md:h-1 flex-1 bg-white/10 rounded-full overflow-hidden relative group/timeline border border-white/[0.02]">
+                    <div className="h-0.5 md:h-1 flex-1 bg-slate-100 rounded-full overflow-hidden relative group/timeline border border-slate-200">
                       <input
                         type="range"
                         min="0"
@@ -2370,7 +2361,7 @@ export default function App() {
                         className="absolute inset-0 opacity-0 z-10 cursor-pointer w-full h-full"
                       />
                       <motion.div
-                        className="h-full bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+                        className="h-full bg-blue-900 rounded-full shadow-[0_0_12px_rgba(255,255,255,0.4)]"
                         style={{ width: `${progress * 100}%` }}
                       />
                     </div>
@@ -2389,7 +2380,7 @@ export default function App() {
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer border md:hidden ${
                       mobileDisclaimerExpanded 
                         ? 'bg-io-blue/20 text-io-blue border-io-blue/30' 
-                        : 'bg-white/5 text-zinc-400 border-white/5 hover:bg-white/10 hover:text-white'
+                        : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-700'
                     }`}
                     title={mobileDisclaimerExpanded ? 'Hide Info' : 'Show Info'}
                   >
@@ -2398,7 +2389,7 @@ export default function App() {
                   {isSharingEnabled && (
                     <button
                       onClick={handleShare}
-                      className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer border border-white/5"
+                      className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-slate-100 hover:bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-700 transition-colors cursor-pointer border border-slate-200"
                       title="Share lesson podcast"
                     >
                       <Share2 className="w-3 md:w-3.5 h-3 md:h-3.5" />
@@ -2406,15 +2397,15 @@ export default function App() {
                   )}
                   <button
                     onClick={(e) => handleDownload(e, selectedShow)}
-                    className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer border border-white/5"
+                    className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-slate-100 hover:bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-700 transition-colors cursor-pointer border border-slate-200"
                     title="Download lesson bundle"
                   >
                     <Download className="w-3 md:w-3.5 h-3 md:h-3.5" />
                   </button>
-                  <div className="w-[1px] h-6 bg-white/5 mx-1 hidden md:block" />
+                  <div className="w-[1px] h-6 bg-slate-100 mx-1 hidden md:block" />
                   <div className="flex items-center gap-2 hidden md:flex">
-                    <Volume2 className="w-4 h-4 text-zinc-400/80" />
-                    <div className="w-20 h-1 bg-white/10 rounded-full overflow-hidden relative group/vol cursor-pointer">
+                    <Volume2 className="w-4 h-4 text-slate-600/80" />
+                    <div className="w-20 h-1 bg-slate-100 rounded-full overflow-hidden relative group/vol cursor-pointer">
                       <input
                         type="range"
                         min="0"
@@ -2452,18 +2443,18 @@ export default function App() {
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-zinc-950/90 border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-6 shadow-[0_0_80px_rgba(0,0,0,0.8)] relative overflow-x-hidden overflow-y-auto max-h-[85vh]"
+              className="w-full max-w-lg bg-zinc-950/90 border border-slate-200 rounded-[2rem] p-6 sm:p-8 space-y-6 shadow-[0_0_80px_rgba(0,0,0,0.8)] relative overflow-x-hidden overflow-y-auto max-h-[85vh]"
             >
               {/* Corner ambient glow */}
               <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-io-blue/20 blur-3xl pointer-events-none" />
               
               <div className="flex justify-between items-start">
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-bold tracking-tight text-white/90">Share lesson podcast</h3>
+                  <h3 className="text-2xl font-bold tracking-tight text-slate-700">Share lesson podcast</h3>
                 </div>
                 <button 
                   onClick={() => setIsShareModalOpen(false)}
-                  className="text-white/40 hover:text-white transition-colors text-xs font-bold px-3 py-1.5 rounded-lg border border-white/5 hover:border-white/10 bg-white/5 cursor-pointer"
+                  className="text-slate-700 hover:text-slate-700 transition-colors text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-200 bg-slate-100 cursor-pointer"
                 >
                   Close
                 </button>
@@ -2474,17 +2465,17 @@ export default function App() {
                   <div className="relative">
                     <div className="absolute inset-0 rounded-full border border-io-blue/30 animate-[spin_3s_linear_infinite]" />
                     <Loader2 className="w-10 h-10 text-io-blue animate-spin" />
-                    <div className="absolute inset-x-0 h-full flex items-center justify-center text-[10px] font-mono font-bold text-white/95">
+                    <div className="absolute inset-x-0 h-full flex items-center justify-center text-[10px] font-mono font-bold text-slate-700">
                       {uploadProgress}%
                     </div>
                   </div>
                   <div className="text-center space-y-3 w-full max-w-xs mx-auto">
                     <div className="space-y-1">
-                      <p className="text-sm font-bold text-white/95">{uploadStatus}</p>
-                      <p className="text-xs text-white/45">Uploading audio stream and cover canvas directly to GCS...</p>
+                      <p className="text-sm font-bold text-slate-700">{uploadStatus}</p>
+                      <p className="text-xs text-slate-700">Uploading audio stream and cover canvas directly to GCS...</p>
                     </div>
                     {/* Progress Bar Container */}
-                    <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                       <div 
                         className="h-full bg-io-blue transition-all duration-300 ease-out" 
                         style={{ width: `${uploadProgress}%` }}
@@ -2495,20 +2486,20 @@ export default function App() {
               ) : shareUrl ? (
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <p className="text-xs text-white/60 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-700 font-medium leading-relaxed">
                       Anyone with this link can listen to the lesson and read its available transcript.
                     </p>
-                    <p className="text-xs text-white/40 mt-1">
+                    <p className="text-xs text-slate-700 mt-1">
                       Please note: this link will expire in 7 days.
                     </p>
                   </div>
 
-                  <div className="flex gap-2 items-center bg-white/[0.03] border border-white/10 p-2 rounded-2xl">
+                  <div className="flex gap-2 items-center bg-slate-100 border border-slate-200 p-2 rounded-2xl">
                     <input 
                       type="text" 
                       readOnly 
                       value={shareUrl}
-                      className="flex-1 bg-transparent border-0 outline-none p-2 font-mono text-xs text-white/80 select-all"
+                      className="flex-1 bg-transparent border-0 outline-none p-2 font-mono text-xs text-slate-700 select-all"
                     />
                     <button
                       onClick={copyShareUrl}
@@ -2533,7 +2524,7 @@ export default function App() {
                       href={shareUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center gap-1.5 text-xs font-extrabold text-white transition-all uppercase tracking-wider cursor-pointer"
+                      className="flex-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-100 border border-slate-200 flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-700 transition-all uppercase tracking-wider cursor-pointer"
                     >
                       <span>Open Share link</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -2546,38 +2537,38 @@ export default function App() {
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
                     <div className="space-y-1 overflow-hidden w-full">
                       <p className="text-sm font-bold text-red-400">Failed to build shareable link</p>
-                      <p className="text-xs text-red-200/85 leading-relaxed font-mono mt-1.5 break-words max-h-36 overflow-y-auto p-2 bg-black/40 rounded border border-white/5 scrollbar-thin">
+                      <p className="text-xs text-red-200/85 leading-relaxed font-mono mt-1.5 break-words max-h-36 overflow-y-auto p-2 bg-white rounded border border-slate-200 scrollbar-thin">
                         {sharingError || "The sharing server could not save the file payload. Please try again or verify your connectivity."}
                       </p>
                     </div>
                   </div>
 
                   {sharingError && (sharingError.includes('storage.objects.create') || sharingError.includes('Permission') || sharingError.toLowerCase().includes('denied') || sharingError.includes('access') || sharingError.includes('gserviceaccount')) && (
-                    <div className="p-4 bg-zinc-900/60 border border-white/10 rounded-2xl space-y-3">
+                    <div className="p-4 bg-white/60 border border-slate-200 rounded-2xl space-y-3">
                       <div className="flex gap-2 items-center">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-io-blue/20 text-[10px] font-bold text-io-blue">ℹ</span>
-                        <p className="text-xs font-bold text-white/90">GCS Permission Guide</p>
+                        <p className="text-xs font-bold text-slate-700">GCS Permission Guide</p>
                       </div>
-                      <p className="text-[11px] text-white/60 leading-relaxed">
+                      <p className="text-[11px] text-slate-700 leading-relaxed">
                         To resolve this GCS permission error, grant write access on your GCS bucket to the AI Studio sandbox service account:
                       </p>
-                      <div className="bg-black/60 p-2.5 rounded border border-white/5 font-mono text-[9px] text-zinc-300 break-all select-all flex justify-between items-center group/sa">
+                      <div className="bg-white p-2.5 rounded border border-slate-200 font-mono text-[9px] text-zinc-300 break-all select-all flex justify-between items-center group/sa">
                         <span className="break-all">ais-sandbox@ais-us-east4-0a507bcc7a7b47959.iam.gserviceaccount.com</span>
                       </div>
-                      <ol className="list-decimal list-inside text-[10px] text-white/50 space-y-1.5 leading-relaxed pl-1">
+                      <ol className="list-decimal list-inside text-[10px] text-slate-700 space-y-1.5 leading-relaxed pl-1">
                         <li>Open the GCP Console &amp; select your bucket: <span className="font-mono text-zinc-300">process.env.GCS_BUCKET_NAME</span></li>
-                        <li>Click on the <strong className="text-white/70">"Permissions"</strong> tab.</li>
-                        <li>Click <strong className="text-white/70">"Grant Access"</strong> / <strong className="text-white/70">"Add Principal"</strong>.</li>
+                        <li>Click on the <strong className="text-slate-700">"Permissions"</strong> tab.</li>
+                        <li>Click <strong className="text-slate-700">"Grant Access"</strong> / <strong className="text-slate-700">"Add Principal"</strong>.</li>
                         <li>Paste the service account email shown above.</li>
-                        <li>Assign the role <strong className="text-white/70">"Storage Object Admin"</strong> (or <strong className="text-white/70">"Storage Object Creator"</strong>).</li>
-                        <li>Click Save and click <strong className="text-white/70">"Retry Publishing"</strong> below.</li>
+                        <li>Assign the role <strong className="text-slate-700">"Storage Object Admin"</strong> (or <strong className="text-slate-700">"Storage Object Creator"</strong>).</li>
+                        <li>Click Save and click <strong className="text-slate-700">"Retry Publishing"</strong> below.</li>
                       </ol>
                     </div>
                   )}
 
                   <button
                     onClick={handleShare}
-                    className="w-full py-3 bg-white hover:bg-white/95 text-black font-bold uppercase tracking-wider text-xs rounded-xl cursor-pointer transition-colors"
+                    className="w-full py-3 bg-white hover:bg-slate-100 text-black font-bold uppercase tracking-wider text-xs rounded-xl cursor-pointer transition-colors"
                   >
                     Retry Publishing
                   </button>
