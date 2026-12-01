@@ -48,9 +48,9 @@ export function Transcript({ transcript, currentTime, onSeek, script }: Transcri
       className="relative h-full overflow-y-auto scrollbar-hide px-4 md:px-8 pt-20 pb-80"
     >
       {transcript.length === 0 && (
-        <div className="max-w-2xl mx-auto space-y-6 text-neutral-300 leading-relaxed">
-          <h2 className="text-lg font-semibold text-white">Lesson script</h2>
-          <p className="text-sm text-neutral-400">{script ? 'Original script · playback timestamps are not available.' : 'A transcript is not available for this episode.'}</p>
+        <div className="max-w-2xl mx-auto space-y-6 text-slate-700 leading-relaxed">
+          <h2 className="text-lg font-semibold text-slate-900">Lesson script</h2>
+          <p className="text-sm text-slate-500">{script ? 'Original script · playback timestamps are not available.' : 'A transcript is not available for this episode.'}</p>
           {script?.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
       )}
@@ -77,24 +77,24 @@ export function Transcript({ transcript, currentTime, onSeek, script }: Transcri
               {isActive && (
                 <motion.div 
                   layoutId="activeBar"
-                  className="absolute left-0 top-1 bottom-1 w-1 bg-gradient-to-b from-[#9de4c3] to-[#51ad89] rounded-full shadow-[0_0_15px_rgba(66,133,244,0.4)]"
+                  className="absolute left-0 top-1 bottom-1 w-1 bg-blue-900 rounded-full "
                 />
               )}
               
               <div className="flex gap-4 md:gap-8 items-start">
-                <span className={`font-mono text-xs pt-0.5 tracking-wider w-12 shrink-0 ${isActive ? 'text-io-blue font-bold' : 'text-neutral-400 font-semibold'}`}>
+                <span className={`font-mono text-xs pt-0.5 tracking-wider w-12 shrink-0 ${isActive ? 'text-blue-900 font-bold' : 'text-slate-500 font-semibold'}`}>
                   {formatTime(line.start)}
                 </span>
                 <div className="flex flex-col gap-2.5">
                   {line.speaker && (
-                    <span className={`text-[10px] uppercase tracking-[0.25em] font-extrabold mt-0.5 ${isActive ? 'text-io-green' : 'text-neutral-500'}`}>
+                    <span className={`text-[10px] uppercase tracking-[0.25em] font-extrabold mt-0.5 ${isActive ? 'text-blue-900' : 'text-slate-600'}`}>
                       {line.speaker}
                     </span>
                   )}
-                  <p className={`leading-snug transition-all duration-500 text-lg font-medium tracking-tight ${
+                  <p className={`leading-snug transition-all duration-500 text-base md:text-lg font-normal tracking-normal ${
                     isActive 
-                      ? 'text-white' 
-                      : 'text-neutral-500 group-hover:text-neutral-300'
+                      ? 'text-slate-900'
+                      : 'text-slate-600 group-hover:text-slate-900'
                   }`}>
                     {line.text}
                   </p>
