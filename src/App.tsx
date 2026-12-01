@@ -12,6 +12,7 @@ import { DEFAULT_COVER_IMAGE, SAMPLE_SHOWS, transformShow } from './data';
 import { Transcript } from './components/Transcript';
 import { saveUserShow, getUserShows, deleteUserShow } from './lib/clientDb';
 import DOMPurify from 'dompurify';
+import { GRADE_LEVELS, SUBJECTS, type GradeLevel, type LessonSubject } from './lessonConfig';
 
 const CLIENT_ID_STORAGE_KEY = 'ai_radio_client_id_v1';
 let memoryClientId: string | null = null;
@@ -198,6 +199,8 @@ export default function App() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [targetDuration, setTargetDuration] = useState('3');
   const [targetMood, setTargetMood] = useState('Informative');
+  const [targetGrade, setTargetGrade] = useState<GradeLevel>('Basic 6');
+  const [targetSubject, setTargetSubject] = useState<LessonSubject>('Science');
   const [selectedCategory, setSelectedCategory] = useState<'tech' | 'culture' | 'news'>('tech');
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -1788,6 +1791,18 @@ export default function App() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between border-t border-slate-200 pt-3 mt-1.5 gap-4">
+                      <div className="flex flex-wrap gap-3 w-full text-sm text-slate-700">
+                        <label className="flex items-center gap-2">Grade
+                          <select aria-label="Learner grade" value={targetGrade} onChange={e => setTargetGrade(e.target.value as GradeLevel)} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                            {GRADE_LEVELS.map(grade => <option key={grade}>{grade}</option>)}
+                          </select>
+                        </label>
+                        <label className="flex items-center gap-2">Subject
+                          <select aria-label="Lesson subject" value={targetSubject} onChange={e => setTargetSubject(e.target.value as LessonSubject)} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                            {SUBJECTS.map(subject => <option key={subject}>{subject}</option>)}
+                          </select>
+                        </label>
+                      </div>
                       {/* Left controls */}
                       <div className="flex flex-wrap items-center gap-3">
                         {/* Duration Selector */}
