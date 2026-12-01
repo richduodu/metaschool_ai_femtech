@@ -1204,7 +1204,7 @@ async function startServer() {
               signal: abortController.signal,
             });
 
-            sendEvent({ type: "show_data", data: showNotes });
+            sendEvent({ type: "show_data", data: { ...showNotes, grade, subject } });
             showDataEmitted = true;
           } else {
             const errBody = snapRes ? await snapRes.text() : "No response";
@@ -1231,7 +1231,7 @@ async function startServer() {
             onProgress: (msg) => sendEvent({ type: "info", message: msg }),
             signal: abortController.signal,
           });
-          sendEvent({ type: "show_data", data: showNotes });
+          sendEvent({ type: "show_data", data: { ...showNotes, grade, subject } });
           showDataEmitted = true;
         } catch (fallbackErr: any) {
           if (fallbackErr?.name === "AbortError") throw fallbackErr;
