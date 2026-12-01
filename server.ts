@@ -337,7 +337,12 @@ async function startServer() {
   // API routes FIRST
   app.post("/api/share", async (req, res) => {
     try {
-      const { title, summary, transcript, prompt, duration, host, isBase64Encoded, date } = req.body;
+      const { title, summary, transcript, prompt, duration, host, isBase64Encoded, date, subject, grade, script } = req.body;
+      const lessonMetadata = {
+        subject: isLessonSubject(subject) ? subject : undefined,
+        grade: isGradeLevel(grade) ? grade : undefined,
+        script: typeof script === "string" ? script : undefined,
+      };
       if (!title) {
         return res.status(400).json({ error: "Missing required metadata: title" });
       }
@@ -350,6 +355,7 @@ async function startServer() {
 
       // Generate a deterministic 'shareId' based on content to check if it already exists
       const contentString = JSON.stringify({
+        ...lessonMetadata,
         title,
         summary: summary || "",
         prompt: prompt || "",
@@ -400,6 +406,7 @@ async function startServer() {
       // Save the show metadata JSON directly to GCS.
       // IMPORTANT: Do NOT write `coverImage: /api/shares/${shareId}/cover` until the `.png` object actually exists!
       const payload: Record<string, unknown> = {
+        ...lessonMetadata,
         shareId,
         title,
         summary,

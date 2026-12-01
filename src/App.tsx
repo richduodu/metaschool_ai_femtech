@@ -708,6 +708,9 @@ export default function App() {
         duration: selectedShow.duration,
         host: selectedShow.host || "",
         isBase64Encoded: selectedShow.isBase64Encoded || false,
+        subject: selectedShow.subject,
+        grade: selectedShow.grade,
+        script: selectedShow.script,
         date: selectedShow.date || new Date().toLocaleDateString()
       };
 
@@ -1008,6 +1011,9 @@ export default function App() {
         show_duration: formatTimecode(show.duration),
         two_sentence_summary: show.summary,
         date_of_generation: show.date,
+        subject: show.subject,
+        grade: show.grade,
+        script: show.script,
         timecoded_transcript: show.transcript ? show.transcript.map((line: any) => ({
           timecode: formatTimecode(line.start),
           speaker: line.speaker,
