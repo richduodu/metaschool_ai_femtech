@@ -53,6 +53,8 @@ export function transformShow(raw: RawRadioShow): RadioShow {
 
   return {
     title: raw.show_title,
+    subject: raw.subject,
+    grade: raw.grade,
     duration: parseTimecode(raw.show_duration),
     summary: raw.two_sentence_summary,
     date: raw.date_of_generation,
