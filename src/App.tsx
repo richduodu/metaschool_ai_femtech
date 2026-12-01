@@ -1143,6 +1143,8 @@ export default function App() {
           topic: p,
           duration: d,
           mood: m,
+          grade: targetGrade,
+          subject: targetSubject,
           generationId
         }),
         signal: abortControllerRef.current.signal
