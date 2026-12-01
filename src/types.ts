@@ -5,6 +5,8 @@ export interface RawTranscriptLine {
 }
 
 export interface RawRadioShow {
+  subject?: string;
+  grade?: string;
   script?: string;
   show_title: string;
   show_duration: string; // "MM:SS"
@@ -24,6 +26,8 @@ export interface TranscriptLine {
 }
 
 export interface RadioShow {
+  subject?: string;
+  grade?: string;
   script?: string;
   title: string;
   duration: number;
