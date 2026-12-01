@@ -1253,7 +1253,7 @@ async function startServer() {
             .reverse()
             .find((b: any) => b && typeof b === "object" && Array.isArray(b.timecoded_transcript));
           if (validBlock) {
-            sendEvent({ type: "show_data", data: validBlock });
+            sendEvent({ type: "show_data", data: { ...validBlock, grade, subject } });
           }
         } catch (e) {
           console.error("Failed to parse JSON blocks fallback from accumulated text:", e);

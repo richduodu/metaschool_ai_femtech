@@ -1,6 +1,6 @@
 # Lesson Podcast Generator
 
-Turn a topic, article URL, GitHub repository, or Hacker News story into a radio show with a host, callers, background music, cover art, and a synchronized transcript.
+Create lesson podcasts for Basic 6, JHS, and SHS learners, with subject-specific templates, speaker audio, cover art, and transcripts or original scripts.
 
 ## Deployment
 
@@ -164,3 +164,21 @@ Alternatively, supply `GEMINI_API_KEY` in your shell environment and run `npm ru
 | `npm start` | Run the compiled server; set `NODE_ENV=production` for deployment. |
 | `npm run preview` | Preview the Vite frontend build only; does not start the application API. |
 | `npm run clean` | Remove the build output. |
+
+## Creating and listening to lessons
+
+Choose a Science, Health, or Biology template, or enter your own topic. Select the learner grade, subject, duration, and tone before creating an episode. Templates fill in suggested settings that you can change. The server validates the grade and subject and includes them in the generation prompt; this guides the model but does not certify curriculum alignment.
+
+Library cards show subject and grade when available. The bundled library contains the Basic 6 menstrual health lesson and the JHS 2 plant and animal cells lesson. Subject, grade, and available scripts are preserved in sharing metadata and downloaded notes.
+
+The player supports 0.75×, 1×, 1.25×, and 1.5× speeds, plus 15-second skip controls. Seeking preserves the paused or playing state. Timed transcripts support keyboard seeking; lessons without timestamps display their original scripts instead.
+
+## Validation
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+Tests cover playback boundaries, speed validation, grade and subject validation, template settings, metadata conversion, and bundled asset consistency. Browser checks should also cover template selection, speed changes, paused seeking, and mobile player layout. Live model generation and Cloud Storage sharing require configured external services.
