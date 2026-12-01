@@ -1,4 +1,5 @@
 import express from "express";
+import { isGradeLevel, isLessonSubject, lessonAudience } from "./src/lessonConfig.ts";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { createInteraction, streamInteraction, API_BASE_URL } from "./server/lib/agentClient.ts";
@@ -882,10 +883,16 @@ async function startServer() {
       topic,
       duration = "15",
       mood = "Informative",
+      grade = "Basic 6",
+      subject = "Science",
       generationId,
       environmentId: requestedEnvId,
       previousInteractionId: requestedPrevInteractionId,
     } = req.body || {};
+
+    if (!isGradeLevel(grade) || !isLessonSubject(subject)) {
+      return res.status(400).json({ error: "Choose a supported grade and subject." });
+    }
 
     const clientId = getClientId(req);
     const safeGenId =
@@ -939,7 +946,7 @@ async function startServer() {
       }
     }
 
-    const prompt = `Generate a radio station about: ${topic}. Target duration: ${duration} minutes. Set the tone and style of the show to: ${mood}. Follow the workflow in AGENTS.md to research the topic thoroughly, write the multi-speaker broadcast script to radio_script.txt, and prepare the show metadata and cover plan in show_notes.json and cover_plan.json so the host studio server can synthesize the broadcast audio and cover artwork.`;
+    const prompt = `${lessonAudience(grade, subject)} Topic: ${topic}. Target duration: ${duration} minutes. Set the tone and style of the show to: ${mood}. Follow the workflow in AGENTS.md to research the topic thoroughly, write the multi-speaker broadcast script to radio_script.txt, and prepare the show metadata and cover plan in show_notes.json and cover_plan.json so the host studio server can synthesize the broadcast audio and cover artwork.`;
 
     res.writeHead(200, {
       "Content-Type": "text/event-stream",
