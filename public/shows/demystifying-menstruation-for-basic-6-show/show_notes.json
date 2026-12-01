@@ -42,5 +42,7 @@
   ],
   "audioUrl": "/shows/demystifying-menstruation-for-basic-6-show/ai_radio.mp3",
   "notesUrl": "/shows/demystifying-menstruation-for-basic-6-show/show_notes.json",
-  "coverImage": "/shows/demystifying-menstruation-for-basic-6-show/cover.png"
+  "coverImage": "/shows/demystifying-menstruation-for-basic-6-show/cover.png",
+  "subject": "Health",
+  "grade": "Basic 6"
 }
