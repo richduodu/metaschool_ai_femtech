@@ -2237,6 +2237,7 @@ export default function App() {
 
           {/* Player Bar */}
           <div className="p-2 md:p-8 pb-3 md:pb-10 mt-auto space-y-3 max-w-6xl mx-auto w-full z-30">
+            <PlaybackOptions rate={playbackRate} onRate={changePlaybackRate} onSkip={stepTime} disabled={!selectedShow.duration} />
             {/* Collapsible Mobile Disclaimer & CTA Banner (on top of player) */}
             {mobileDisclaimerExpanded && (
               <div className="block md:hidden border border-white/10 bg-neutral-950/95 backdrop-blur-md rounded-2xl p-4 space-y-4 shadow-xl relative z-30 select-none animate-fade-in">
@@ -2318,6 +2319,7 @@ export default function App() {
               <div className="flex flex-row items-center gap-3 md:gap-4 relative z-10 w-full max-w-6xl mx-auto">
                 {/* Play Button */}
                 <button
+                  aria-label={isPlaying ? "Pause lesson" : "Play lesson"}
                   onClick={togglePlay}
                   className="w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-full flex items-center justify-center bg-white text-black hover:scale-105 active:scale-95 transition-all shadow-lg cursor-pointer"
                 >
@@ -2354,6 +2356,7 @@ export default function App() {
                       <input
                         type="range"
                         min="0"
+                        aria-label="Playback position"
                         max={selectedShow.duration}
                         value={currentTime}
                         onChange={(e) => seek(Number(e.target.value))}
@@ -2408,6 +2411,7 @@ export default function App() {
                       <input
                         type="range"
                         min="0"
+                        aria-label="Volume"
                         max="1"
                         step="0.01"
                         value={volume}
@@ -2580,6 +2584,7 @@ export default function App() {
       <audio
         ref={audioRef}
         src={selectedShow.audioUrl}
+        onLoadedMetadata={() => { if (audioRef.current) { audioRef.current.playbackRate = playbackRateRef.current; audioRef.current.volume = volume; } }}
         onTimeUpdate={onTimeUpdate}
         onEnded={() => setIsPlaying(false)}
         className="hidden"
