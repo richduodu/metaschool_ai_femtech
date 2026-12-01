@@ -700,7 +700,7 @@ export default function App() {
       setIsShareModalOpen(true);
       setSharingInProgress(false);
       setUploadProgress(100);
-      setUploadStatus('Retrieving existing shared radio show link...');
+      setUploadStatus('Retrieving the shared lesson link...');
       setShareUrl(existingShareUrl);
       return;
     }
@@ -787,7 +787,7 @@ export default function App() {
 
       // 2. Load and upload the audio file/blob unless already present on GCS
       if (!audioAlreadyUploaded) {
-        setUploadStatus('Fetching radio show audio stream...');
+        setUploadStatus('Fetching lesson audio...');
         setUploadProgress(5);
         const audioBlob = await getBlobFromUrl(selectedShow.audioUrl);
         const audioMime = audioBlob.type === 'audio/wav' ? 'audio/wav' : 'audio/mpeg';
@@ -2042,7 +2042,7 @@ export default function App() {
             onClick={remixSharedShow}
             className="w-full py-4 px-6 bg-white hover:bg-white/90 text-black font-extrabold rounded-2xl transition-all uppercase tracking-wider text-xs shadow-xl cursor-pointer"
           >
-            Generate your own radio show
+            Create your own lesson podcast
           </button>
         </div>
       </div>
@@ -2223,8 +2223,8 @@ export default function App() {
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-io-blue"></span>
                   </span>
                   <div className="text-left">
-                    <span className="text-xs font-bold text-white/95 block">Listening to shared radio show</span>
-                    <span className="text-[10px] text-white/40 block">Generated via Google AI Studio</span>
+                    <span className="text-xs font-bold text-white/95 block">Listening to a shared lesson</span>
+                    <span className="text-[10px] text-white/40 block">Lesson Podcast Generator</span>
                   </div>
                 </div>
                 
@@ -2234,7 +2234,7 @@ export default function App() {
                     onClick={remixSharedShow}
                     className="w-full sm:w-auto bg-white hover:bg-neutral-200 text-black font-extrabold text-xs px-5 py-3.5 rounded-xl transition-all hover:scale-102 active:scale-95 cursor-pointer inline-flex items-center gap-2 justify-center shadow-md shadow-white/5 shrink-0"
                   >
-                    <span>Generate your own radio show</span>
+                    <span>Create your own lesson podcast</span>
                   </button>                
                 </div>
               </div>
@@ -2256,7 +2256,7 @@ export default function App() {
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-io-blue"></span>
                       </span>
                       <span className="text-[11px] font-black tracking-[0.2em] text-white/90 uppercase font-sans">
-                        {isSharedPlaybackMode ? 'Shared Radio Show' : 'Radio Broadcast'}
+                        {isSharedPlaybackMode ? 'Shared lesson' : 'Lesson podcast'}
                       </span>
                     </div>
 
@@ -2276,7 +2276,7 @@ export default function App() {
                       <span>Disclaimer</span>
                     </div>
                     <p className="text-[10px] leading-relaxed text-white/70 font-medium font-sans">
-                      This simulated broadcast is user-generated content created using AI Studio. All hosts, voices and scripts are completely synthetic and fictional. It is not produced by or represent Google's opinions.
+                      This lesson uses AI-generated voices and content. Check important details against your course materials or with your teacher.
                     </p>
                   </div>
 
@@ -2287,7 +2287,7 @@ export default function App() {
                         onClick={remixSharedShow}
                         className="w-full bg-white hover:bg-neutral-200 text-black font-extrabold text-xs h-11 rounded-xl transition-all cursor-pointer inline-flex items-center gap-2 justify-center shadow-md shadow-white/5 active:scale-[0.98]"
                       >
-                        <span>Generate your own radio show</span>
+                        <span>Create your own lesson podcast</span>
                       </button>
                       <button
                         onClick={() => {
@@ -2318,7 +2318,7 @@ export default function App() {
                 <span>Disclaimer</span>
               </div>
               <p className="text-[10px] md:text-[11px] leading-relaxed text-white/60 font-medium font-sans">
-                This simulated broadcast is user-generated content created using AI Studio. All hosts, voices and scripts are completely synthetic and fictional. It is not produced by or represent Google's opinions.
+                This lesson uses AI-generated voices and content. Check important details against your course materials or with your teacher.
               </p>
             </div>
 
@@ -2399,7 +2399,7 @@ export default function App() {
                     <button
                       onClick={handleShare}
                       className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer border border-white/5"
-                      title="Share Radio Show Link"
+                      title="Share lesson podcast"
                     >
                       <Share2 className="w-3 md:w-3.5 h-3 md:h-3.5" />
                     </button>
@@ -2459,7 +2459,7 @@ export default function App() {
               
               <div className="flex justify-between items-start">
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-bold tracking-tight text-white/90">Share Radio Show Link</h3>
+                  <h3 className="text-2xl font-bold tracking-tight text-white/90">Share lesson podcast</h3>
                 </div>
                 <button 
                   onClick={() => setIsShareModalOpen(false)}
@@ -2496,7 +2496,7 @@ export default function App() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <p className="text-xs text-white/60 font-medium leading-relaxed">
-                      Anyone with this customized link can fetch and stream this live radio show, browse the timecoded transcript context, or launch their own.
+                      Anyone with this link can listen to the lesson and read its available transcript.
                     </p>
                     <p className="text-xs text-white/40 mt-1">
                       Please note: this link will expire in 7 days.
