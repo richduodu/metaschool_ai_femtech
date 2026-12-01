@@ -12,6 +12,7 @@ import { DEFAULT_COVER_IMAGE, SAMPLE_SHOWS, transformShow } from './data';
 import { Transcript } from './components/Transcript';
 import { saveUserShow, getUserShows, deleteUserShow } from './lib/clientDb';
 import DOMPurify from 'dompurify';
+import { LESSON_TEMPLATES } from './lessonTemplates';
 import { GRADE_LEVELS, SUBJECTS, type GradeLevel, type LessonSubject } from './lessonConfig';
 
 const CLIENT_ID_STORAGE_KEY = 'ai_radio_client_id_v1';
@@ -201,7 +202,7 @@ export default function App() {
   const [targetMood, setTargetMood] = useState('Informative');
   const [targetGrade, setTargetGrade] = useState<GradeLevel>('Basic 6');
   const [targetSubject, setTargetSubject] = useState<LessonSubject>('Science');
-  const [selectedCategory, setSelectedCategory] = useState<'tech' | 'culture' | 'news'>('tech');
+  const [selectedCategory, setSelectedCategory] = useState<LessonSubject>('Science');
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -1634,56 +1635,8 @@ export default function App() {
   }
 
   if (view === 'home') {
-    const templateCategories = [
-      { id: 'tech', label: 'Tech & AI' },
-      { id: 'culture', label: 'Arts & Life' },
-      { id: 'news', label: 'News & Sports' }
-    ] as const;
-
-    const templates = {
-      tech: [
-        {
-          title: "Daily Hacker Bites",
-          desc: "Voice a digest of the top stories currently on Hacker News",
-          prompt: "Generate a radio show called Daily Hacker Bites based on top Hacker News stories.",
-          duration: "3"
-        },
-        {
-          title: "GitHub Roundtable",
-          desc: "Review the AlphaFold 3 repository and Google DeepMind's biology model",
-          prompt: "Generate a radio show with a roundtable concept, educating listeners about https://github.com/google-deepmind/alphafold3.",
-          duration: "3"
-        }
-      ],
-      culture: [
-        {
-          title: "Philosophy Café",
-          desc: "Host an atmospheric debate analyzing existentialism and humanity's future",
-          prompt: "Generate a thought-provoking discussion in a cozy café setting discussing existential questions.",
-          duration: "3"
-        },
-        {
-          title: "Cinematic Reviews",
-          desc: "Break down the visual style & legacy of iconic film directors",
-          prompt: "Generate a talk radio segment analyzing the distinct visual styles of movie directors.",
-          duration: "3"
-        }
-      ],
-      news: [
-        {
-          title: "Sports Tournament Debate",
-          desc: "Lively debate about preparations and predictions for a major tournament",
-          prompt: "Generate a lively sports debate about preparations for a major upcoming tournament.",
-          duration: "3"
-        },
-        {
-          title: "Fintech Briefing",
-          desc: "Explain decentralized finance developments and global stock market trends",
-          prompt: "Generate a radio segment providing an interactive briefing on fintech and global markets.",
-          duration: "3"
-        }
-      ]
-    };
+    const templateCategories = SUBJECTS.map(subject => ({ id: subject, label: subject }));
+    const templates = LESSON_TEMPLATES;
 
     return (
       <div className="fixed inset-0 w-full h-full studio-light bg-[#f8fafc] text-slate-900 overflow-hidden font-sans flex flex-col">
@@ -1917,12 +1870,14 @@ export default function App() {
                       key={tmpl.title}
                       type="button"
                       onClick={() => {
-                        if (quota && quota.remaining <= 0) return;
+                        if (quota && quota.remaining <= 0 && !IS_DEV) return;
                         setPrompt(tmpl.prompt);
                         setTargetDuration(tmpl.duration);
+                        setTargetGrade(tmpl.grade);
+                        setTargetSubject(selectedCategory);
                         document.querySelector('form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       }}
-                      disabled={isGenerating || (quota && quota.remaining <= 0)}
+                      disabled={isGenerating || (quota && quota.remaining <= 0 && !IS_DEV)}
                       className="studio-template text-left p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-200 hover:bg-slate-50 active:bg-slate-50 transition-all duration-200 group relative overflow-hidden cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
